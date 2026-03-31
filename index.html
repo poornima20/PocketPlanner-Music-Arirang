@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music - Arirang BTS</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <img src="images\logo.png" alt="Arirang BTS Logo" class="logo">
+    <!-- 🔥 THIS MUST BE HERE -->
+<div class="controls header-controls">
+
+    <button onclick="cycleMode()" id="modeBtn">
+    <i data-lucide="repeat"></i>
+  </button>
+
+  <button onclick="prevSong()">
+    <i data-lucide="circle-arrow-left"></i>
+  </button>
+
+  <button onclick="togglePlay()" id="playBtn">
+    <i data-lucide="circle-play"></i>
+  </button>
+
+  <button onclick="nextSong()">
+    <i data-lucide="circle-arrow-right"></i>
+  </button>
+
+  <button onclick="refreshPage()">
+  <i data-lucide="rotate-ccw"></i>
+</button>
+
+</div>
+
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- SONG LIST -->
+    <div class="songs glass">
+      <ul id="songList"></ul>
+    </div>
+
+    <!-- PLAYER -->
+<div class="player">
+  <div class="player-inner">
+
+    <div class="turntable">
+      <div class="vinyl" id="vinyl">
+        <img id="vinylImg">
+      </div>
+    </div>
+
+  </div>
+
+  <audio id="audio"></audio>
+</div>
+
+  </main>
+
+  
+  
+  <footer class="footer">
+
+  <!-- LEFT SIDE -->
+  <div class="now-playing">
+    <p class="label">NOW PLAYING</p>
+    <h2 id="trackTitle">Select a track</h2>
+    <p id="trackArtist">—</p>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="vinyl-selector">
+    <p class="label">SELECT VINYL</p>
+    <div class="members" id="members"></div>
+  </div>
+
+</footer>
+
+</div>
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

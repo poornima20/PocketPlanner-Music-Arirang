@@ -1,0 +1,411 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial Black', Impact, sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: #f4f4f4;
+  background-image: 
+    radial-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 🔥 key */
+
+  padding: 10px 20px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* remove spacing from player version */
+.header-controls button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* icon size */
+.header-controls svg {
+  width: clamp(16px, 1.5vw, 20px);
+  height: clamp(16px, 1.5vw, 20px);
+  color: #111;
+
+  transition: 0.2s ease;
+}
+
+/* hover */
+.header-controls button:hover svg {
+  transform: scale(1.2);
+  color: #f6274d;
+}
+
+
+
+/* play bigger */
+#playBtn svg {
+  width: clamp(20px, 2vw, 26px);
+  height: clamp(20px, 2vw, 26px);
+}
+
+.logo {
+  width: clamp(120px, 20vw, 220px); /* 🔥 responsive scaling */
+  height: auto;
+  object-fit: contain;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  padding: 10px;
+  padding-top: 0;
+  height: 0; /* 🔥 IMPORTANT */
+}
+
+/* SONGS */
+.songs {
+  width: 45%;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.songs ul {
+  display: grid;
+  grid-template-rows: repeat(14, 1fr); /* 🔥 EXACT FIT */
+  gap: 2px;
+  height: 100%;
+}
+
+/* EACH TRACK */
+.track {
+  display: inline-flex;
+  align-items: center;
+
+  background: #f6274d;
+  color: black;
+
+  font-weight: 900;
+  text-transform: uppercase;
+
+  padding: 0 10px; /* 🔥 REMOVE vertical padding */
+  
+  height: 100%; /* 🔥 fills grid row */
+
+  transform: rotate(-1.2deg);
+
+  letter-spacing: 0.5px;
+
+  font-size: clamp(10px, 1.8vh, 18px); /* 🔥 adaptive */
+
+  width: fit-content;
+  max-width: 100%;
+
+  box-shadow: 2px 3px 0 rgba(0,0,0,0.25);
+}
+
+/* RANDOM ANGLES FOR CHAOTIC LOOK */
+.track:nth-child(1) { margin-left: 0px; }
+.track:nth-child(2) { margin-left: 10px; }
+.track:nth-child(3) { margin-left: 20px; }
+.track:nth-child(4) { margin-left: 5px; }
+.track:nth-child(5) { margin-left: 15px; }
+.track:nth-child(6) { margin-left: 25px; }
+.track:nth-child(7) { margin-left: 10px; }
+.track:nth-child(8) { margin-left: 0px; }
+.track:nth-child(9) { margin-left: 20px; }
+.track:nth-child(10){ margin-left: 5px; }
+.track:nth-child(11){ margin-left: 15px; }
+.track:nth-child(12){ margin-left: 25px; }
+.track:nth-child(13){ margin-left: 10px; }
+.track:nth-child(14){ margin-left: 0px; }
+
+/* ACTIVE TRACK (BLACK STRIP LIKE SWIM) */
+.track.active {
+  background: black;
+  color: white;
+}
+
+/* SONG TEXT */
+.track span {
+  flex: 1;
+}
+
+/* PLAY BUTTON */
+.track button {
+  border: none;
+  background: white;
+  color: black;
+  font-size: 10px;
+  font-weight: bold;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+/* PLAYER */
+.player {
+  flex: 1;
+  display: flex;
+
+  justify-content: flex-start;   /* 🔥 move to left */
+  align-items: center;           /* keep vertical center */
+
+  padding-left: 0;            /* 🔥 spacing from song list */
+}
+
+.player-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;  /* center everything */               /* 🔥 space between vinyl + controls */
+}
+
+.turntable {
+  width: clamp(240px, 28vw, 420px);  /* 🔥 bigger + width-based */
+  aspect-ratio: 1 / 1;               /* 🔥 PERFECT circle always */
+}
+
+/* VINYL */
+.vinyl {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+
+  overflow: hidden; /* 🔥 ensures clean edge */
+
+  background:
+    radial-gradient(circle at center, #111 20%, #000 60%, #111 100%),
+    repeating-radial-gradient(circle, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 4px);
+
+  box-shadow:
+    inset 0 0 30px rgba(255,255,255,0.12),
+    0 25px 50px rgba(0,0,0,0.4);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position relative;
+
+  animation: spin 4s linear infinite;
+}
+
+.vinyl img {
+  width: 100%;   /* 🔥 BIG upgrade */
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transform: scale(1.18);
+
+  box-shadow: 
+    inset 0 0 10px rgba(0,0,0,0.3),
+    0 0 15px rgba(0,0,0,0.4);
+}
+
+.play-btn {
+  font-size: 12px;
+  padding: 6px 8px;
+  margin-right: 10px;
+}
+
+.track-num {
+  margin-right: 10px;
+  font-size: 12px;
+}
+
+.track-name {
+  white-space: nowrap;
+}
+
+.vinyl.change {
+  animation: none;
+  transform: scale(0.9);
+}
+
+/* ANIMATION */
+@keyframes spin {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+
+
+.footer {
+  height: 110px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 🔥 KEY FIX */
+
+  padding: 0 20px; /* 🔥 remove vertical padding */
+
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* LEFT SIDE */
+.now-playing {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 20%;        /* 🔥 fixed ratio */
+  min-width: 20px;  /* 🔥 prevent too small */
+}
+
+.label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #888;
+}
+
+#trackTitle {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+#trackArtist {
+  font-size: 12px;
+  color: #666;
+}
+
+/* RIGHT SIDE */
+.vinyl-selector {
+  width: 85%;
+  display: flex;
+  flex-direction: column;
+}
+
+.vinyl-selector .label {
+  align-self: center;   /* 🔥 centered ABOVE vinyls */
+  margin-bottom: 2px;
+  margin-top: 2px;
+}
+
+
+
+.members {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.member {
+  flex: 1;                /* 🔥 each takes equal space */
+  aspect-ratio: 1 / 1;    /* 🔥 perfect circle */
+  
+  max-width: 90px;        /* 🔥 limit for desktop */
+  min-width:40px;
+}
+
+.member img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+@media (max-width: 768px) {
+
+  /* 🔥 reduce text weight */
+  #trackTitle {
+    font-size: 12px;
+    line-height: 1.1;
+  }
+
+  #trackArtist {
+    font-size: 9px;
+  }
+
+  .label {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* 🔥 reduce left section width */
+  .now-playing {
+    max-width: 40%;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .player {
+    justify-content: flex-end;   /* 👉 move to right */
+    align-items: center;
+
+    overflow: hidden;            /* 👉 crop extra part */
+  }
+
+  .turntable {
+    width: 85vw;               /* 👉 bigger than screen */
+    transform: translateX(60%);  /* 👉 push out so only half shows */
+  }
+
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #111;
+
+  transition: all 0.2s ease;
+}
+
+/* ICON SIZE */
+.controls svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* PLAY BUTTON BIGGER */
+#playBtn svg {
+  width: 25px;
+  height: 25px;
+}
+
+/* HOVER */
+.controls button:hover svg {
+  transform: scale(1.2);
+  color: #f6274d;
+}
+
+.controls svg {
+  width: clamp(20px, 2.5vw, 26px);
+  height: clamp(20px, 2.5vw, 26px);
+}
+
+
+
+
